@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Box,
@@ -15,6 +14,7 @@ import {
 import { LIFECYCLE_STAGES } from "@/data/presentationData";
 import { SectionHeader } from "./SectionHeader";
 import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
+import { BlurredImage } from "./BlurredImage";
 
 const STAGE_ICONS = [Box, Cpu, Cog, Activity, Factory];
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -97,7 +97,7 @@ export function LifecycleSection() {
                   </p>
 
                   <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 bg-white">
-                    <Image
+                    <BlurredImage
                       src={stage.primaryImage}
                       alt={stage.imageAlt}
                       fill
@@ -178,7 +178,7 @@ export function LifecycleSection() {
                 }`}
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-                  <Image
+                  <BlurredImage
                     src={current.primaryImage}
                     alt={current.imageAlt}
                     fill
@@ -187,7 +187,7 @@ export function LifecycleSection() {
                 </div>
                 {current.secondaryImage && (
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-                    <Image
+                    <BlurredImage
                       src={current.secondaryImage}
                       alt={`${current.shortTitle} technical architecture`}
                       fill

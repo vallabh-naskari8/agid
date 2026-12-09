@@ -56,7 +56,7 @@ export function FooterSection() {
                     ADIG Consulting Services
                   </p>
                   <p className="mt-0.5 text-xs text-slate-400">
-                    Auto Grid Design Industrialization Group
+                    Auto &amp; Agri Design Industrialisation group
                   </p>
                 </div>
               </div>
@@ -206,8 +206,8 @@ export function FooterSection() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} ADIG Consulting Services (Auto
-            Grid Design Industrialization Group).
+            &copy; {new Date().getFullYear()} ADIG Consulting Services (Auto &amp;
+            Agri Design Industrialisation group).
           </p>
           <p>Wanadongri, Nagpur, India • Concept to Mass Production</p>
         </div>

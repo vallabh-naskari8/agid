@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { Check } from "lucide-react";
 import { FRAMEWORK_PILLARS } from "@/data/presentationData";
 import { SectionHeader } from "./SectionHeader";
 import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
+import { BlurredImage } from "./BlurredImage";
 
 /**
  * Slide 4 conversion: Highly Competitive Operational Framework with the three
@@ -57,11 +57,11 @@ export function OperationalFrameworkSection() {
               >
                 <figure className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
-                    <Image
+                    <BlurredImage
                       src={pillar.image}
                       alt={pillar.caption}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover"
                     />
                   </div>
                   <figcaption className="flex items-center justify-between px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-600">

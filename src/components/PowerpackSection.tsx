@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Check } from "lucide-react";
 import {
   MINING_POINTS,
@@ -7,6 +6,7 @@ import {
 } from "@/data/presentationData";
 import { SectionHeader } from "./SectionHeader";
 import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
+import { BlurredImage } from "./BlurredImage";
 
 function PointList({ items }: { items: PowerpackPoint[] }) {
   return (
@@ -68,8 +68,8 @@ export function PowerpackSection() {
 
             <Reveal className="grid gap-4 lg:col-span-5" delay={0.1}>
               <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <BlurredImage
                     src="/images/mining-tipper-1.jpg"
                     alt="16 to 32 ton mining tipper operating in Indian quarry"
                     fill
@@ -82,8 +82,8 @@ export function PowerpackSection() {
               </figure>
 
               <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
-                <div className="relative aspect-[16/9] w-full">
-                  <Image
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <BlurredImage
                     src="/images/mining-tipper-2.jpg"
                     alt="Tipper climbing steep muddy quarry ramp under payload"
                     fill
@@ -109,8 +109,8 @@ export function PowerpackSection() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal className="order-2 lg:order-1 lg:col-span-5" delay={0.1}>
               <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                <div className="relative aspect-[4/3] w-full bg-slate-100">
-                  <Image
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                  <BlurredImage
                     src="/images/municipal-compactor.jpg"
                     alt="No Emission Municipal Garbage Compactor"
                     fill

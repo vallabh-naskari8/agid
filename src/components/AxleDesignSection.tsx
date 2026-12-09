@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { Tractor, Truck, Zap } from "lucide-react";
 import { AXLE_CATEGORIES, type AxleCategory } from "@/data/presentationData";
 import { SectionHeader } from "./SectionHeader";
 import { StaggerContainer, StaggerItem } from "./MotionPrimitives";
+import { BlurredImage } from "./BlurredImage";
 
 const ACCENT_STYLES: Record<
   AxleCategory["accent"],
@@ -89,8 +89,8 @@ export function AxleDesignSection() {
 
                   {category.image && (
                     <figure className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-                      <div className="relative aspect-[16/9] w-full bg-white">
-                        <Image
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-white">
+                        <BlurredImage
                           src={category.image}
                           alt={category.imageCaption || category.title}
                           fill
