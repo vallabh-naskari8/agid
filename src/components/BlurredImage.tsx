@@ -9,7 +9,7 @@ export function BlurredImage({ className = "", alt, ...props }: ImageProps) {
     <Image
       {...props}
       alt={alt}
-      className={`pointer-events-none select-none blur-md scale-110 ${className}`.trim()}
+      className={`pointer-events-none select-none blur-[5px] scale-[1.04] ${className}`.trim()}
     />
   );
 }
