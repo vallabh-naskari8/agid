@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const NAV_LINKS = [
@@ -73,30 +74,40 @@ export function Navbar() {
         </div>
       </div>
 
-      {open && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
-          <nav className="grid grid-cols-2 gap-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-700 hover:bg-slate-50 hover:text-[#c20000]"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#c20000] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-slate-200 bg-white lg:hidden"
           >
-            Partner With Us
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      )}
+            <div className="px-4 py-4">
+              <nav className="grid grid-cols-2 gap-2">
+                {NAV_LINKS.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="rounded-md px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-700 hover:bg-slate-50 hover:text-[#c20000]"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#c20000] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
+              >
+                Partner With Us
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

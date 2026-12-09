@@ -6,29 +6,29 @@ import {
   type PowerpackPoint,
 } from "@/data/presentationData";
 import { SectionHeader } from "./SectionHeader";
+import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 function PointList({ items }: { items: PowerpackPoint[] }) {
   return (
-    <div className="mt-6 space-y-4">
+    <StaggerContainer className="mt-6 space-y-4">
       {items.map((point) => (
-        <div
-          key={point.title}
-          className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-slate-50/60 p-4"
-        >
-          <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#c20000]/10 text-[#c20000]">
-            <Check className="h-3.5 w-3.5 stroke-[3]" />
+        <StaggerItem key={point.title}>
+          <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+            <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#c20000]/10 text-[#c20000]">
+              <Check className="h-3.5 w-3.5 stroke-[3]" />
+            </div>
+            <div>
+              <h4 className="font-[family-name:var(--font-poppins)] text-base font-bold text-slate-800">
+                {point.title}:
+              </h4>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {point.description}
+              </p>
+            </div>
           </div>
-          <div>
-            <h4 className="font-[family-name:var(--font-poppins)] text-base font-bold text-slate-800">
-              {point.title}:
-            </h4>
-            <p className="mt-1 text-sm leading-relaxed text-slate-600 sm:text-base">
-              {point.description}
-            </p>
-          </div>
-        </div>
+        </StaggerItem>
       ))}
-    </div>
+    </StaggerContainer>
   );
 }
 
@@ -66,7 +66,7 @@ export function PowerpackSection() {
               <PointList items={MINING_POINTS} />
             </div>
 
-            <div className="grid gap-4 lg:col-span-5">
+            <Reveal className="grid gap-4 lg:col-span-5" delay={0.1}>
               <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
@@ -94,7 +94,7 @@ export function PowerpackSection() {
                   Steep Quarry Ramp Gradeability
                 </figcaption>
               </figure>
-            </div>
+            </Reveal>
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export function PowerpackSection() {
           />
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="order-2 lg:order-1 lg:col-span-5">
+            <Reveal className="order-2 lg:order-1 lg:col-span-5" delay={0.1}>
               <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="relative aspect-[4/3] w-full bg-slate-100">
                   <Image
@@ -121,7 +121,7 @@ export function PowerpackSection() {
                   Pure Electric Hydraulic Compactor Retrofit
                 </figcaption>
               </figure>
-            </div>
+            </Reveal>
 
             <div className="order-1 lg:order-2 lg:col-span-7">
               <div className="flex items-center gap-3">

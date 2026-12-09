@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import { Building2, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Reveal } from "./MotionPrimitives";
 
 /**
  * Slide 12 conversion: Final call-to-action ("LET'S BUILD THE FUTURE"),
@@ -30,7 +32,7 @@ export function FooterSection() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left: Slide 12 Brand CTA */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <h2 className="font-[family-name:var(--font-poppins)] text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
               LET&apos;S BUILD{" "}
               <span className="text-[#c20000]">THE FUTURE</span>
@@ -76,10 +78,10 @@ export function FooterSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Project Inquiry Card */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-800/60 p-6 sm:p-8 lg:col-span-5">
+          <Reveal delay={0.12} className="rounded-2xl border border-slate-800 bg-slate-800/60 p-6 sm:p-8 lg:col-span-5">
             <h3 className="font-[family-name:var(--font-poppins)] text-lg font-bold text-white">
               Start an Engineering Discussion
             </h3>
@@ -188,16 +190,18 @@ export function FooterSection() {
                   />
                 </div>
 
-                <button
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.99 }}
                   type="submit"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#c20000] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#a30000]"
                 >
                   <Send className="h-4 w-4" />
                   Submit Project Brief
-                </button>
+                </motion.button>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">

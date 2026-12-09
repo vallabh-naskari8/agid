@@ -1,6 +1,7 @@
 import { Cog, Gauge, Settings2 } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/presentationData";
 import { SectionHeader } from "./SectionHeader";
+import { Reveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 function ServiceIcon({ icon }: { icon: ServiceItem["icon"] }) {
   if (icon === "repower") return <Gauge className="h-6 w-6 text-[#c20000]" />;
@@ -24,7 +25,7 @@ export function ServicesSection() {
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Left: Our Background */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-8 shadow-sm lg:col-span-5">
+          <Reveal className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-8 shadow-sm lg:col-span-5">
             <div>
               <h3 className="font-[family-name:var(--font-poppins)] text-2xl font-bold text-slate-800">
                 Our <span className="text-[#c20000]">Background</span>
@@ -47,29 +48,28 @@ export function ServicesSection() {
                 repowering, and industrialization from concept to production.
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: 3 Engineering Service Cards */}
-          <div className="flex flex-col justify-between gap-5 lg:col-span-7">
+          <StaggerContainer className="flex flex-col justify-between gap-5 lg:col-span-7">
             {SERVICES.map((service) => (
-              <article
-                key={service.id}
-                className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-[#2ea8c5]/60 hover:shadow-md sm:flex-row sm:items-start"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 transition-colors group-hover:bg-slate-50">
-                  <ServiceIcon icon={service.icon} />
-                </div>
-                <div>
-                  <h3 className="font-[family-name:var(--font-poppins)] text-lg font-bold text-slate-800">
-                    {service.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                    {service.description}
-                  </p>
-                </div>
-              </article>
+              <StaggerItem key={service.id} hoverLift>
+                <article className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-[#2ea8c5]/60 hover:shadow-md sm:flex-row sm:items-start">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 transition-colors group-hover:bg-slate-50">
+                    <ServiceIcon icon={service.icon} />
+                  </div>
+                  <div>
+                    <h3 className="font-[family-name:var(--font-poppins)] text-lg font-bold text-slate-800">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      {service.description}
+                    </p>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </div>
     </section>

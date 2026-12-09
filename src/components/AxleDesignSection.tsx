@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Tractor, Truck, Zap } from "lucide-react";
 import { AXLE_CATEGORIES, type AxleCategory } from "@/data/presentationData";
 import { SectionHeader } from "./SectionHeader";
+import { StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 const ACCENT_STYLES: Record<
   AxleCategory["accent"],
@@ -43,70 +44,71 @@ export function AxleDesignSection() {
           slateText="OFF-HIGHWAY AXLE DESIGN"
         />
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <StaggerContainer className="grid gap-6 lg:grid-cols-3">
           {AXLE_CATEGORIES.map((category) => {
             const styles = ACCENT_STYLES[category.accent];
             return (
-              <article
-                key={category.title}
-                className={`flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md ${styles.border}`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`flex h-11 w-11 items-center justify-center rounded-xl ${styles.iconBg}`}
-                      >
-                        <CategoryIcon accent={category.accent} />
+              <StaggerItem key={category.title} hoverLift className="h-full">
+                <article
+                  className={`flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md ${styles.border}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`flex h-11 w-11 items-center justify-center rounded-xl ${styles.iconBg}`}
+                        >
+                          <CategoryIcon accent={category.accent} />
+                        </div>
+                        <h3 className="font-[family-name:var(--font-poppins)] text-xl font-bold text-slate-800">
+                          {category.title}
+                        </h3>
                       </div>
-                      <h3 className="font-[family-name:var(--font-poppins)] text-xl font-bold text-slate-800">
-                        {category.title}
-                      </h3>
+                      {category.tag && (
+                        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                          {category.tag}
+                        </span>
+                      )}
                     </div>
-                    {category.tag && (
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                        {category.tag}
-                      </span>
-                    )}
+
+                    <ul className="mt-6 space-y-4">
+                      {category.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-3 text-base leading-relaxed text-slate-600"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`mt-2.5 h-2 w-2 shrink-0 rounded-[2px] ${styles.bullet}`}
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <ul className="mt-6 space-y-4">
-                    {category.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-3 text-base leading-relaxed text-slate-600"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`mt-2.5 h-2 w-2 shrink-0 rounded-[2px] ${styles.bullet}`}
+                  {category.image && (
+                    <figure className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                      <div className="relative aspect-[16/9] w-full bg-white">
+                        <Image
+                          src={category.image}
+                          alt={category.imageCaption || category.title}
+                          fill
+                          className="object-contain p-2"
                         />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {category.image && (
-                  <figure className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-                    <div className="relative aspect-[16/9] w-full bg-white">
-                      <Image
-                        src={category.image}
-                        alt={category.imageCaption || category.title}
-                        fill
-                        className="object-contain p-2"
-                      />
-                    </div>
-                    {category.imageCaption && (
-                      <figcaption className="border-t border-slate-200 px-3 py-2 text-center text-xs font-medium text-slate-500">
-                        {category.imageCaption}
-                      </figcaption>
-                    )}
-                  </figure>
-                )}
-              </article>
+                      </div>
+                      {category.imageCaption && (
+                        <figcaption className="border-t border-slate-200 px-3 py-2 text-center text-xs font-medium text-slate-500">
+                          {category.imageCaption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  )}
+                </article>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
