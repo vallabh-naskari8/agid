@@ -70,7 +70,7 @@ export function PowerpackSection() {
               <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/mining-tipper-1.png"
+                    src="/images/mining-tipper-1.jpg"
                     alt="16 to 32 ton mining tipper operating in Indian quarry"
                     fill
                     className="object-cover"
@@ -84,7 +84,7 @@ export function PowerpackSection() {
               <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
                 <div className="relative aspect-[16/9] w-full">
                   <Image
-                    src="/images/mining-tipper-2.png"
+                    src="/images/mining-tipper-2.jpg"
                     alt="Tipper climbing steep muddy quarry ramp under payload"
                     fill
                     className="object-cover"
@@ -111,7 +111,7 @@ export function PowerpackSection() {
               <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="relative aspect-[4/3] w-full bg-slate-100">
                   <Image
-                    src="/images/municipal-compactor.png"
+                    src="/images/municipal-compactor.jpg"
                     alt="No Emission Municipal Garbage Compactor"
                     fill
                     className="object-cover"

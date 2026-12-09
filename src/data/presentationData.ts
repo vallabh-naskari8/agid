@@ -101,7 +101,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     description:
       "Benchmark competitor products and formulate complex 3D models and detailed 2D drawings.",
     primaryImage: "/images/concept-cad.jpg",
-    secondaryImage: "/images/axle-cad-render.png",
+    secondaryImage: "/images/axle-cad-render.jpg",
     imageAlt: "Concept CAD 3D Mechanical Design and Front Axle Model",
     deliverables: [
       "Competitor benchmarking",
@@ -114,7 +114,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     title: "2. FEA Mesh",
     shortTitle: "FEA Mesh",
     description: "Execute finite element stress checks on gear tooth contacts.",
-    primaryImage: "/images/fea-mesh.png",
+    primaryImage: "/images/fea-mesh.jpg",
     imageAlt: "FEM FEA Mesh Stress Analysis",
     deliverables: [
       "Von Mises stress profiling",
@@ -140,8 +140,8 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     title: "4. Rig Validation",
     shortTitle: "Rig Validation",
     description: "Validate driveline on fatigue testing setups and load rigs.",
-    primaryImage: "/images/rig-validation.png",
-    secondaryImage: "/images/drivetrain-layouts.png",
+    primaryImage: "/images/rig-validation.jpg",
+    secondaryImage: "/images/drivetrain-layouts.jpg",
     imageAlt: "Driveline Fatigue Test Rig and Architecture Validation",
     deliverables: [
       "Load & endurance rig testing",
@@ -155,7 +155,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     shortTitle: "Leased Supply",
     description:
       "Roll out production lines, SOPs & catalogs on a leased model.",
-    primaryImage: "/images/leased-supply.png",
+    primaryImage: "/images/leased-supply.svg",
     imageAlt: "Leased Low-Volume Axle Assembly Line",
     deliverables: [
       "Leased assembly line setup",
